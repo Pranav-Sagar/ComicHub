@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murim Login - Aura Scans</title>
+    <link rel="icon" href="https://asuracomic.net/images/logo.webp">
+    <link rel="stylesheet" href="murimlogin.css">
+    <!-- Firebase SDKs (Compatibility Mode) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+</head>
+<body>    
+    <nav class="navbar">
+        <div class="navbar-left">
+            <img src="https://asuracomic.net/images/logo.webp" alt="Asura Logo">
+            <a href="Home Page.html">Home</a>
+            <a href="comics.html">Comics</a>
+            <a href="bookmarks.html">Bookmarks</a>
+        </div>
+        <div class="navbar-right">
+            <form onsubmit="searchManhwa(event)" class="search-container">
+                <input type="text" class="search-box" id="searchInput" placeholder="Search...">
+                <button type="button" class="search-icon" onclick="redirectToSearch()"></button>
+            </form>
+            <div id="auth-section">
+                <a href="login page.html">
+                    <button class="login-btn-navbar">Login</button>
+                </a>
+            </div>
+        </div>
+    </nav>
+    <div class="breadcrumb">
+        <h4>Aura Scans > Murim Login</h4>
+    </div>
+    
+    <div class="container">
+        <div class="content">
+            <img src="https://gg.asuracomic.net/storage/media/273/conversions/01J3QWG0P2B1T5RX1RB9G9D3AY-thumb-small.webp" alt="Murim Login">
+            <div class="details">
+                <h2>Murim Login</h2>
+                <p><strong>Author:</strong> Zerobic</p>
+                <p><strong>Artist:</strong> Jang Cheol-Byuk</p>
+                <p><strong>Status:</strong> Ongoing</p>
+                <p><strong>Updated On:</strong> March 25th, 2025</p>
+                <p><strong>Rating:</strong> 9.9 ⭐</p>
+                <button class="bookmark-btn" onclick="toggleBookmark()">Bookmark</button>
+                <div class="genres">
+                    <div class="genre"><button style="background-color:#333030;color:white;box-shadow:none;outline:none;border-radius:3px;border-width:0px;height:30px;width:80px;">Action</button></div>
+                    <div class="genre"><button style="background-color:#333030;color:white;box-shadow:none;outline:none;border-radius:3px;border-width:0px;height:30px;width:80px;">Comedy</button></div>
+                    <div class="genre"><button style="background-color:#333030;color:white;box-shadow:none;outline:none;border-radius:3px;border-width:0px;height:30px;width:80px;">Adventure</button></div>
+                    <div class="genre"><button style="background-color:#333030;color:white;box-shadow:none;outline:none;border-radius:3px;border-width:0px;height:30px;width:80px;">Fantasy</button></div>
+                    <div class="genre"><button style="background-color:#333030;color:white;box-shadow:none;outline:none;border-radius:3px;border-width:0px;height:30px;width:80px;">Martial Arts</button></div>
+                    <div class="genre"><button style="background-color:#333030;color:white;box-shadow:none;outline:none;border-radius:3px;border-width:0px;height:30px;width:80px;">Seinen</button></div>
+                </div>
+                <p>Synopsis:<br>Jin Tae-Kyung is a low-rank hunter who logs into a VR game set in the world of Martial Arts. After many ups and downs, he escapes but retains his strength. He returns to Murim to care for his NPC friends.</p>
+            </div>
+        </div>
+         <!-- Chapter List -->
+         <div class="chapter-box">
+            <h2>Chapters</h2>
+            <div class="chapter"><a href="Mlgn.html">Chapter 1 - March 24th, 2025</a></div>
+            <div class="chapter"><a href="Mlgn.html?chapter=2">Chapter 2 - March 19th, 2025</a></div>
+            <div class="chapter"><a href="Mlgn.html?chapter=3">Chapter 3 - March 4th, 2025</a></div>
+            <div class="chapter"><a href="Mlgn.html?chapter=4">Chapter 4 - February 27th, 2025</a></div>
+            <div class="chapter"><a href="Mlgn.html?chapter=5">Chapter 5 - February 17th, 2025</a></div>
+            <div class="chapter"><a href="Mlgn.html?chapter=6">Chapter 6 - February 17th, 2025</a></div>
+            <div class="chapter"><a href="Mlgn.html?chapter=7">Chapter 7 - February 17th, 2025</a></div>
+            <div class="chapter"><a href="Mlgn.html?chapter=8">Chapter 8 - February 17th, 2025</a></div>
+            <div class="chapter"><a href="Mlgn.html?chapter=9">Chapter 9 - February 17th, 2025</a></div>
+            <div class="chapter"><a href="Mlgn.html?chapter=10">Chapter 10 - February 17th, 2025</a></div>
+            <div class="chapter"><a href="Mlgn.html?chapter=11">Chapter 11 - February 17th, 2025</a></div>
+            <div class="chapter"><a href="Mlgn.html?chapter=12">Chapter 12 - February 17th, 2025</a></div>
+            <div class="chapter"><a href="Mlgn.html?chapter=13">Chapter 13 - February 17th, 2025</a></div>
+            <div class="chapter"><a href="Mlgn.html?chapter=14">Chapter 14 - February 17th, 2025</a></div>
+            <div class="chapter"><a href="Mlgn.html?chapter=15">Chapter 15 - February 17th, 2025</a></div>
+            <div class="chapter"><a href="Mlgn.html?chapter=16">Chapter 16 - February 17th, 2025</a></div>
+            <div class="chapter"><a href="Mlgn.html?chapter=17">Chapter 17 - February 17th, 2025</a></div>
+            <div class="chapter"><a href="Mlgn.html?chapter=18">Chapter 18 - February 17th, 2025</a></div>
+            <div class="chapter"><a href="Mlgn.html?chapter=19">Chapter 19 - February 17th, 2025</a></div>
+            <div class="chapter"><a href="Mlgn.html?chapter=20">Chapter 20 - February 17th, 2025</a></div>
+        </div>
+    </div>
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDF5qSTywdGAX1OjWfSbxGs6TsNhtRSPlA",
+            authDomain: "comicreadingwebsite.firebaseapp.com",
+            projectId: "comicreadingwebsite",
+            storageBucket: "comicreadingwebsite.firebasestorage.app",
+            messagingSenderId: "895187002622",
+            appId: "1:895187002622:web:810911e6b22672fabd71af",
+            measurementId: "G-921Z7BW3M1"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+
+        function searchManhwa(event) {
+            event.preventDefault();
+            let searchQuery = document.querySelector(".search-box").value.trim().toLowerCase();
+            let manhwaPages = {
+                "murim login": "murimlogin.html",
+                "nano machine": "nanomachine.html",
+                "solo leveling": "sololeveling.html",
+                "mount hua sect": "mount-hua sect.html",
+                "absolute sword sense": "absolute sword sense.html",
+                "beginning after the end": "Beginning after the end.html"
+            };
+            if (manhwaPages[searchQuery]) {
+                window.location.href = manhwaPages[searchQuery];
+            } else {
+                alert("No results found.");
+            }
+        }
+
+        function redirectToSearch() {
+            let searchQuery = document.querySelector(".search-box").value.trim().toLowerCase();
+            let manhwaPages = {
+                "murim login": "murimlogin.html",
+                "nano machine": "nanomachine.html",
+                "solo leveling": "sololeveling.html",
+                "mount hua sect": "mount-hua sect.html",
+                "absolute sword sense": "absolute sword sense.html",
+                "beginning after the end": "Beginning after the end.html"
+            };
+            if (manhwaPages[searchQuery]) {
+                window.location.href = manhwaPages[searchQuery];
+            } else {
+                alert("No results found.");
+            }
+        }
+
+        function toggleBookmark() {
+            auth.onAuthStateChanged(user => {
+                if (!user) {
+                    alert("Please log in to bookmark comics.");
+                    window.location.href = "login page.html";
+                    return;
+                }
+
+                const comic = {
+                    title: "Murim Login",
+                    image: "https://gg.asuracomic.net/storage/media/273/conversions/01J3QWG0P2B1T5RX1RB9G9D3AY-thumb-small.webp",
+                    link: "murimlogin.html"
+                };
+                const bookmarkBtn = document.querySelector(".bookmark-btn");
+                const userRef = db.collection("bookmarks").doc(user.uid);
+
+                userRef.get().then(doc => {
+                    let bookmarkedComics = doc.exists ? doc.data().bookmarkedComics || [] : [];
+
+                    if (bookmarkedComics.some(b => b.title === comic.title)) {
+                        // Remove bookmark
+                        bookmarkedComics = bookmarkedComics.filter(b => b.title !== comic.title);
+                        userRef.update({ bookmarkedComics }).then(() => {
+                            bookmarkBtn.textContent = "Bookmark";
+                            bookmarkBtn.style.backgroundColor = "#6a0dad";
+                        });
+                    } else {
+                        // Add bookmark
+                        bookmarkedComics.push(comic);
+                        userRef.set({ bookmarkedComics }, { merge: true }).then(() => {
+                            bookmarkBtn.textContent = "Remove Bookmark";
+                            bookmarkBtn.style.backgroundColor = "#8a2be2";
+                        });
+                    }
+                }).catch(error => {
+                    console.error("Error toggling bookmark:", error);
+                });
+            });
+        }
+
+       
+// Existing Firebase initialization and other functions (searchManhwa, redirectToSearch, toggleBookmark) remain unchanged
+
+   function updateAuthSection() {
+    const authSection = document.querySelector(".navbar-right");
+    auth.onAuthStateChanged(user => {
+        if (user) {
+            const username = user.displayName || user.email.split('@')[0] || 'User';
+            authSection.innerHTML = `
+                <style>
+                    .auth-container {
+                        display: flex;
+                        align-items: center;
+                        margin-left: 30px;
+                        margin-right: 30px; /* Adjust this value for more/less space */
+                        /* Adjust this value for more/less space */
+                    }
+                    .welcome-message {
+                        color: white;
+                        font-size: 16px;
+                    }
+                    .login-btn-navbar {
+                        padding: 8px 16px;
+                        background-color: #8A2BE2;
+                        color: white;
+                        border: none;
+                        border-radius: 4px;
+                        cursor: pointer;
+                        font-size: 14px;
+                    }
+                    .login-btn-navbar:hover {
+                        background-color: #6A1BB2;
+                    }
+                </style>
+                <form onsubmit="searchManhwa(event)" class="search-container">
+                    <input type="text" class="search-box" id="searchInput" placeholder="Search...">
+                    <button type="button" class="search-icon" onclick="redirectToSearch()"></button>
+                </form>
+                <div class="auth-container">
+                    <span class="welcome-message">Welcome, ${username}</span>
+                    <button class="login-btn-navbar" onclick="logout()">Logout</button>
+                </div>
+            `;
+        } else {
+            authSection.innerHTML = `
+                <form onsubmit="searchManhwa(event)" class="search-container">
+                    <input type="text" class="search-box" id="searchInput" placeholder="Search...">
+                    <button type="button" class="search-icon" onclick="redirectToSearch()"></button>
+                </form>
+                <a href="login page.html">
+                    <button class="login-btn-navbar">Login</button>
+                </a>
+            `;
+        }
+    });
+} 
+function logout() {
+    auth.signOut()
+        .then(() => {
+            window.location.href = "login page.html";
+        })
+        .catch(error => {
+            console.error("Error signing out:", error);
+        });
+}
+
+// Initialize auth section on page load
+updateAuthSection();
+
+
+        // Initialize bookmark button state and update auth section on page load
+        window.onload = function() {
+            auth.onAuthStateChanged(user => {
+                updateAuthSection(user);
+                if (user) {
+                    const bookmarkBtn = document.querySelector(".bookmark-btn");
+                    const userRef = db.collection("bookmarks").doc(user.uid);
+                    userRef.get().then(doc => {
+                        const bookmarkedComics = doc.exists ? doc.data().bookmarkedComics || [] : [];
+                        if (bookmarkedComics.some(b => b.title === "Murim Login")) {
+                            bookmarkBtn.textContent = "Remove Bookmark";
+                            bookmarkBtn.style.backgroundColor = "#8a2be2";
+                        } else {
+                            bookmarkBtn.textContent = "Bookmark";
+                            bookmarkBtn.style.backgroundColor = "#6a0dad";
+                        }
+                    });
+                }
+            });
+        };
+    </script>
+    
+    <div class="footer">
+        <p>Privacy Policy | About</p>
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'936cb2bf385c53b6',t:'MTc0NTczOTkwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Aura Scans</title>
+    <link rel="icon" href="https://asuracomic.net/images/logo.webp">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+    <!-- Firebase SDKs (Compatibility Mode) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDF5qSTywdGAX1OjWfSbxGs6TsNhtRSPlA",
+            authDomain: "comicreadingwebsite.firebaseapp.com",
+            projectId: "comicreadingwebsite", 
+            storageBucket: "comicreadingwebsite.firebasestorage.app",
+            messagingSenderId: "895187002622",
+            appId: "1:895187002622:web:810911e6b22672fabd71af",
+            measurementId: "G-921Z7BW3M1"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+    </script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="https://asuracomic.net/images/logo.webp" alt="Aura Scans" class="logo">
+            <h2>Aura Scans</h2>
+        </div>
+        <div class="nav-links">
+            <a href="Home Page.html">Home</a>
+            <a href="bookmarks.html">Bookmarks</a>
+            <a href="comics.html">Comics</a>
+        </div>
+        <div class="search-login-container">
+            <form onsubmit="searchManhwa(event)" class="search-container">
+                <input type="text" class="search-box" id="searchInput" placeholder="Search...">
+                <button type="button" class="search-icon" onclick="redirectToSearch()"></button>
+            </form>
+            <div id="auth-section">
+                <a href="login page.html">
+                    <button class="login-btn-navbar">Login</button>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Box -->
+    <div class="login-container">
+        <img src="https://asuracomic.net/images/logo.webp" alt="Aura Scans" class="logo">
+        <h1>Aura Scans</h1>
+        <p style="color: #bbb; margin-bottom: 20px;">Login to your account</p>
+        <form id="login-form">
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Enter your Email" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Password" required>
+            </div>
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+        
+        <p class="or">Not a member? <a href="#" style="color: #8A2BE2; text-decoration: none;">Create New Account</a></p>
+        <button class="google-login">
+            <img src="download.png" width="18px"> Continue with Google
+        </button>
+    </div>
+    
+    <script>
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        document.getElementById('login-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            auth.signInWithEmailAndPassword(email, password)
+                .then(userCredential => {
+                    alert("Login successful!");
+                    window.location.href = "Home Page.html";
+                })
+                .catch(error => {
+                    alert("Login failed: " + error.message);
+                });
+        });
+
+        function searchManhwa(event) {
+            event.preventDefault();
+            let searchQuery = document.getElementById("searchInput").value.trim().toLowerCase();
+            let manhwaPages = {
+                "murim login": "murimlogin.html",
+                "nano machine": "nanomachine.html",
+                "solo leveling": "sololeveling.html",
+                "return of the mount hua sect": "mount-hua sect.html",
+                "absolute sword sense": "absolute sword sense.html",
+                "beginning after the end": "Beginning after the end.html"
+            };
+            if (manhwaPages[searchQuery]) {
+                window.location.href = manhwaPages[searchQuery];
+            } else {
+                alert("No results found.");
+            }
+        }
+
+        function redirectToSearch() {
+            let searchQuery = document.getElementById("searchInput").value.trim().toLowerCase();
+            let manhwaPages = {
+                "murim login": "murimlogin.html",
+                "nano machine": "nanomachine.html",
+                "solo leveling": "sololeveling.html",
+                "return of the mount hua sect": "mount-hua sect.html",
+                "absolute sword sense": "absolute sword sense.html",
+                "beginning after the end": "Beginning after the end.html"
+            };
+            if (manhwaPages[searchQuery]) {
+                window.location.href = manhwaPages[searchQuery];
+            } else {
+                alert("No results found.");
+            }
+        }
+
+         function updateAuthSection() {
+    const authSection = document.getElementById("auth-section");
+    auth.onAuthStateChanged(user => {
+        if (user) {
+            const username = user.displayName || user.email.split('@')[0] || 'User';
+            authSection.innerHTML = `
+                <span style="color: white; margin-right: 10px;">Welcome, ${username}!</span>
+                <button class="login-btn-navbar" onclick="logout()">Logout</button>
+            `;
+        } else {
+            authSection.innerHTML = `
+                <a href="login page.html">
+                    <button class="login-btn-navbar">Login</button>
+                </a>
+            `;
+        }
+    });
+}
+
+function logout() {
+    auth.signOut()
+        .then(() => {
+            window.location.href = "login page.html";
+        })
+        .catch(error => {
+            console.error("Error signing out:", error);
+        });
+}
+
+// Initialize auth section on page load
+updateAuthSection();
+        // Handle Google login
+   document.querySelector('.google-login').addEventListener('click', function () {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    auth.signInWithPopup(provider)
+        .then(result => {
+            alert("Login successful!");
+            window.location.assign("Home Page.html");
+        })
+        .catch(error => {
+            alert("Google login failed: " + error.message);
+        });
+});
+    </script>
+</body>
+</html>

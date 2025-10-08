@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Scans</title>
+    <link rel="icon" href="https://asuracomic.net/images/logo.webp">
+    <link rel="stylesheet" href="home.css">
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+</head>
+<nav class="navbar">
+    <div class="navbar-left">
+        <img src="https://asuracomic.net/images/logo.webp" alt="Asura Logo">
+        <a href="Home Page.html">Home</a>
+        <a href="comics.html">Comics</a>
+        <a href="bookmarks.html">Bookmarks</a>
+    </div>
+    <div class="navbar-right">
+        
+            <form onsubmit="searchManhwa(event)" class="search-container">
+                <input type="text" class="search-box" id="searchInput" placeholder="Search...">
+                <button type="button" class="search-icon" onclick="redirectToSearch()"></button>
+            </form>
+            <a href="login page.html">
+                <button class="login-btn-navbar">Login</button>
+            </a>
+        
+        
+        
+        
+    </div>
+   
+   
+</nav>
+    <div class="container">
+        <div class="mahnwa">
+        <a href="murimlogin.html">
+            <img src="https://gg.asuracomic.net/storage/media/273/conversions/01J3QWG0P2B1T5RX1RB9G9D3AY-optimized.webp">
+        </a>
+            <h1>Murim Login</h1>
+        </div>
+        <div class="mahnwa">
+            <a href="nanomachine.html">
+                <img src="https://gg.asuracomic.net/storage/media/270399/conversions/01JKTBDEEZRNKTH6TRHPF5PCXM-optimized.webp">
+            </a>
+            <h1>Nano Machine</h1>
+        </div>
+        <div class="mahnwa">
+            <a href="sololeveling.html">
+            <img src="https://gg.asuracomic.net/storage/media/256/conversions/01J3BAXFBTABT3VNAV3RPNZK7S-optimized.webp">
+            </a>
+            <h1>Solo Leveling</h1>
+        </div>
+        <div class="mahnwa">
+            <a href="mount-hua sect.html">
+            <img src="https://gg.asuracomic.net/storage/media/54/conversions/fb9b38c7-thumb-small.webp">
+            </a>
+            <h1>Return of the Mount Hua Sect</h1>
+        </div>
+        <div class="mahnwa">
+            <a href="absolute sword sense.html">
+            <img src="https://gg.asuracomic.net/storage/media/46/conversions/c20e9fb0-optimized.webp">
+            </a>
+            <h1>Absolute Sword Sense</h1>
+        </div>
+        <div class="mahnwa">
+            <a href="Beginning after the end.html">
+            <img src="https://asurascans.com.lv/wp-content/uploads/2024/12/TBATE.webp">
+            </a>
+            <h1>Beginning after the end</h1>
+        </div>
+    </div>
+    <script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyDF5qSTywdGAX1OjWfSbxGs6TsNhtRSPlA",
+        authDomain: "comicreadingwebsite.firebaseapp.com",
+        projectId: "comicreadingwebsite",
+        storageBucket: "comicreadingwebsite.firebasestorage.app",
+        messagingSenderId: "895187002622",
+        appId: "1:895187002622:web:810911e6b22672fabd71af",
+        measurementId: "G-921Z7BW3M1"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    function searchManhwa(event) {
+        event.preventDefault();
+        let searchQuery = document.getElementById("searchInput").value.trim().toLowerCase();
+        let manhwaPages = {
+            "murim login": "murimlogin.html",
+            "nano machine": "nanomachine.html",
+            "solo leveling": "sololeveling.html",
+            "mount hua sect": "mount-hua sect.html",
+            "absolute sword sense": "absolute sword sense.html",
+            "beginning after the end": "Beginning after the end.html"
+        };
+        if (manhwaPages[searchQuery]) {
+            window.location.href = manhwaPages[searchQuery];
+        } else {
+            alert("No results found.");
+        }
+    }
+
+    function redirectToSearch() {
+        let searchQuery = document.getElementById("searchInput").value.trim().toLowerCase();
+        let manhwaPages = {
+            "murim login": "Murim Login.html",
+            "nano machine": "Nano Machine.html",
+            "solo leveling": "Solo Leveling.html",
+            "mount-hua sect": "mount-hua sect.html",
+            "absolute sword sense": "Absolute Sword Sense.html",
+            "beginning after the end": "Beginning after the end.html"
+        };
+        if (manhwaPages[searchQuery]) {
+            window.location.href = manhwaPages[searchQuery];
+        } else {
+            alert("No results found.");
+        }
+    }
+
+   function updateAuthSection() {
+    const authSection = document.querySelector(".navbar-right");
+    auth.onAuthStateChanged(user => {
+        if (user) {
+            const username = user.displayName || user.email.split('@')[0] || 'User';
+            authSection.innerHTML = `
+                <style>
+                    .auth-container {
+                        display: flex;
+                        align-items: center;
+                        margin-left: 30px;
+                        margin-right: 30px; /* Adjust this value for more/less space */
+                        /* Adjust this value for more/less space */
+                    }
+                    .welcome-message {
+                        color: white;
+                        font-size: 16px;
+                    }
+                    .login-btn-navbar {
+                        padding: 8px 16px;
+                        background-color: #8A2BE2;
+                        color: white;
+                        border: none;
+                        border-radius: 4px;
+                        cursor: pointer;
+                        font-size: 14px;
+                    }
+                    .login-btn-navbar:hover {
+                        background-color: #6A1BB2;
+                    }
+                </style>
+                <form onsubmit="searchManhwa(event)" class="search-container">
+                    <input type="text" class="search-box" id="searchInput" placeholder="Search...">
+                    <button type="button" class="search-icon" onclick="redirectToSearch()"></button>
+                </form>
+                <div class="auth-container">
+                    <span class="welcome-message">Welcome, ${username}</span>
+                    <button class="login-btn-navbar" onclick="logout()">Logout</button>
+                </div>
+            `;
+        } else {
+            authSection.innerHTML = `
+                <form onsubmit="searchManhwa(event)" class="search-container">
+                    <input type="text" class="search-box" id="searchInput" placeholder="Search...">
+                    <button type="button" class="search-icon" onclick="redirectToSearch()"></button>
+                </form>
+                <a href="login page.html">
+                    <button class="login-btn-navbar">Login</button>
+                </a>
+            `;
+        }
+    });
+} 
+
+    function logout() {
+        auth.signOut()
+            .then(() => {
+                window.location.href = "login page.html";
+            })
+            .catch(error => {
+                console.error("Error signing out:", error);
+            });
+    }
+
+    // Initialize auth section on page load
+    updateAuthSection();
+
+    </script>
+    
+    <footer id="footer">
+        <p>Privacy Policy | About</p>
+    </footer>
+    
+</body>
+</html>
